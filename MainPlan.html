@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>高校师生「第二大脑」推荐页 · 焦点小组用研方案</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #5c6ac4;       /* 主色：柔和蓝紫 */
+      --primary-soft: #f2f4ff;
+      --accent: #f9a826;        /* 点缀：暖橙 */
+      --accent-soft: #fff7e3;
+      --mint: #c2fff6;          /* 薄荷绿辅助 */
+      --bg: #f7f9ff;
+      --card-bg: #ffffff;
+      --text-main: #222;
+      --text-sub: #555;
+      --border-soft: #e0e4ff;
+      --shadow-soft: 0 16px 40px rgba(46, 61, 143, 0.08);
+      --radius-lg: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #eef1ff 0, #f9fbff 40%, #ffffff 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 28px 16px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), #7f8af4);
+      color: #fff;
+      padding: 24px 26px 20px;
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.95), transparent 70%);
+      opacity: .4;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: 12px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .header-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 6px rgba(194,255,246,.9);
+    }
+    .header-title {
+      position: relative;
+      z-index: 1;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .header-subtitle {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      opacity: .9;
+      max-width: 700px;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(92,106,196,.25);
+      background: rgba(255,255,255,.9);
+      color: var(--text-sub);
+      backdrop-filter: blur(8px);
+      transition: all .2s ease;
+    }
+    .nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(92,106,196,.16);
+      transform: translateY(-1px);
+    }
+    .nav a.primary {
+      background: linear-gradient(135deg, var(--primary), #7f8af4);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(92,106,196,.35);
+    }
+
+    /* Sections & cards */
+    section { margin-bottom: 26px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2f3156;
+      margin-bottom: 8px;
+    }
+    .section-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(92,106,196,.5);
+      background: rgba(245,247,255,.95);
+      color: var(--primary);
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 16px 12px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .card p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    ul { padding-left: 16px; margin: 4px 0 6px; }
+    li { font-size: 13px; color: var(--text-sub); margin: 2px 0; }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #a06800;
+    }
+
+    .subheading {
+      font-size: 14px;
+      font-weight: 600;
+      color: #343657;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #edf0ff;
+      text-align: left;
+    }
+    th {
+      background: #f6f7ff;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+      background: rgba(194,255,246,.4);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eaefff;
+      color: #3e4590;
+      margin-right: 4px;
+    }
+
+    .method-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e7fff7;
+      color: #157f69;
+      margin-right: 4px;
+      margin-top: 2px;
+    }
+
+    .qa-block { margin-top: 4px; }
+    .qa-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 1px;
+    }
+    .qa-text {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #777;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 20px 10px 40px; }
+      .header { padding: 20px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-badge">
+      <span class="header-badge-dot"></span>
+      <span>第二大脑推荐页 · 焦点小组用研方案（过程 & 方法版）</span>
+    </div>
+    <h1 class="header-title">高校师生「第二大脑」推荐页 · 焦点小组用户调研方案</h1>
+    <p class="header-subtitle">
+      本方案聚焦“调研过程与方法”，通过焦点小组讨论、情景回顾、界面对照、小型量表与发散工作坊，
+      从三类用户（学者型 / 学习型 / 探索型）的日常任务与真实场景出发，
+      探索推荐页与工具页设计机会点，以及可用于收集高维用户数据的交互模式。
+    </p>
+  </header>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="#overview" class="primary">01 研究框架</a>
+    <a href="#segmentation">02 用户分层与招募</a>
+    <a href="#module1">03 模块一：日常任务 & 场景</a>
+    <a href="#module2">04 模块二：推荐页 & 认知密度</a>
+    <a href="#module3">05 模块三：微交互发散</a>
+    <a href="#module4">06 模块四：第二大脑角色</a>
+    <a href="#module5">07 模块五：收尾与优先级</a>
+  </nav>
+
+  <!-- 01 概览 -->
+  <section id="overview">
+    <div class="section-title">
+      <span>01｜研究整体框架</span>
+      <span class="section-tag">Research Overview</span>
+    </div>
+    <p class="section-desc">
+      本次调研以焦点小组为主，强调<strong>开放式提问与发散互动</strong>，不预设具体功能结论。
+      重点从「问题–场景–行为–感受」四个层次收集素材，为后续分析高维用户数据与设计机会点打基础。
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">研究主线</div>
+          <span class="chip">Process Focus</span>
+        </div>
+        <p>围绕三个核心问题组织讨论与互动：</p>
+        <ul>
+          <li>Q1：高校师生在学习、科研、灵感与生活中的<strong>真实任务链与场景</strong>是什么？</li>
+          <li>Q2：面对推荐页的不同信息密度、节奏与布局时，他们的<strong>认知负荷与情绪体验</strong>如何？</li>
+          <li>Q3：在不打扰的前提下，用户<strong>愿意/习惯通过哪些微交互表达偏好或状态</strong>？</li>
+        </ul>
+        <div class="pill-list">
+          <span class="pill">不急于做功能判断</span>
+          <span class="pill">多收故事 & 原话</span>
+          <span class="pill">关注决策过程与小动作</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">方法组合</div>
+          <span class="chip">Methods</span>
+        </div>
+        <p>本方案采用多种研究形式组合：</p>
+        <ul>
+          <li>焦点小组讨论（Focus Group）</li>
+          <li>情景回顾 & 任务链复盘（Scenario / Task Mapping）</li>
+          <li>界面对照讨论（Mock Comparison）</li>
+          <li>微交互发散工作坊（Co-design / Ideation）</li>
+          <li>小型主观量表与排序投票（Mini Survey / Voting）</li>
+        </ul>
+        <p>每个模块中都会明确标出对应的调研形式与操作要点。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 用户分层 -->
+  <section id="segmentation">
+    <div class="section-title">
+      <span>02｜用户分层与招募</span>
+      <span class="section-tag">User Segmentation</span>
+    </div>
+    <p class="section-desc">
+      调研对象按<strong>角色身份</strong>与<strong>使用风格</strong>双重分层。
+      焦点小组中需确保三类典型用户（学者型 / 学习型 / 探索型）都有代表，并且鼓励交叉观点。
+    </p>
+    <div class="card">
+      <div class="subheading">2.1 身份向分层（高校师生）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>身份</th>
+            <th>典型任务</th>
+            <th>建议人数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge">T</span>教师 / 导师</td>
+            <td>授课、指导学生、科研项目、行政会议</td>
+            <td>3–4</td>
+          </tr>
+          <tr>
+            <td><span class="badge">R</span>研究生</td>
+            <td>文献阅读、论文写作、实验、项目协作</td>
+            <td>5–7</td>
+          </tr>
+          <tr>
+            <td><span class="badge">U</span>本科生</td>
+            <td>课堂学习、作业、考试、社团事务</td>
+            <td>5–7</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subheading">2.2 使用风格向分层（思维/偏好）</div>
+      <p>通过开场小量表与自我描述，对参与者的「第二大脑使用风格」进行非正式标记：</p>
+      <ul>
+        <li><strong>学者型：</strong>以科研/论文/知识结构为中心，偏重「深度与结构」。</li>
+        <li><strong>学习型：</strong>以课程/DDL/考试为中心，偏重「执行与进度」。</li>
+        <li><strong>探索型：</strong>以灵感/多领域兴趣为中心，偏重「发现与连接」。</li>
+      </ul>
+      <div class="note">
+        <strong>主持人提示：</strong>在后续讨论中，适当点名不同类型参与者，
+        观察同一问题下不同类型用户的回答差异，为后续分析提供丰富对比。
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 模块一 -->
+  <section id="module1">
+    <div class="section-title">
+      <span>03｜模块一：日常任务 & 场景故事挖掘</span>
+      <span class="section-tag">Module 1</span>
+    </div>
+    <p class="section-desc">
+      聚焦于「你在做什么事」「在什么场景下」「最麻烦/最费脑的地方在哪里」，
+      不提产品功能，用故事驱动的方式发现真实任务与痛点。
+    </p>
+    <div class="card">
+      <span class="method-tag">形式：焦点小组讨论 + 情景回顾 + 任务链复盘</span>
+      <div class="subheading">3.1 研究目标</div>
+      <ul>
+        <li>了解三类用户在学习 / 科研 / 灵感 / 生活中的高频任务与关键场景。</li>
+        <li>识别任务中最容易「混乱 / 中断 / 掉链子」的节点，为后续设计机会提供输入。</li>
+        <li>为推荐页与工具页提供「从任务反推功能」的基础素材。</li>
+      </ul>
+
+      <div class="subheading">3.2 主持人操作步骤</div>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text-sub);">
+        <li>请每位参与者回忆最近一周中，完成的一件「比较费脑」或「过程比较长」的事情。</li>
+        <li>依次邀请大家用 1–2 分钟讲述这件事的过程，主持人使用纸笔或白板绘制简易时间线。</li>
+        <li>针对每个故事，追问起点、过程、信息来源、痛点与情绪状态。</li>
+        <li>在关键节点上做标记（如：信息碎片、工具切换频繁、被打断后的恢复等）。</li>
+      </ol>
+
+      <div class="subheading">3.3 典型提问 & 发散点</div>
+      <div class="qa-block">
+        <div class="qa-label">● 共通问题（所有类型用户）</div>
+        <div class="qa-text">
+          - 「你可以讲一件最近几天让你觉得比较费脑的事情吗？（例如：准备组会/写作业/做项目/备课）」<br/>
+          - 「这件事你是如何开始的？当时先做了什么？」<br/>
+          - 「中间你需要找/整理哪些信息？这些信息分散在哪里？」<br/>
+          - 「哪一个步骤你觉得最烦或最容易中断？」<br/>
+          - 「当你被打断之后，一般怎么找回状态？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 学者型补充提问</div>
+        <div class="qa-text">
+          - 「在查文献/写论文的过程中，哪一段你最容易失去整体把握？」<br/>
+          - 「你会怎么记录灵感？这些记录后面是否容易再找到？」<br/>
+          - 「不同项目/课题之间的信息是如何被区分或混在一起的？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 学习型补充提问</div>
+        <div class="qa-text">
+          - 「一门课从开学到考试，你的信息一般都散落在哪里？」<br/>
+          - 「作业/实验/小测的安排，你是用什么方式记住的？」<br/>
+          - 「考前复习时，最混乱的是哪一步？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 探索型补充提问</div>
+        <div class="qa-text">
+          - 「你会在哪里收集灵感/点子？（朋友圈、随机记、碎片记录…）」<br/>
+          - 「有没有那种‘很想做，但一直没动’的点子？通常卡在哪一步？」<br/>
+          - 「跨领域/跨课程的想法出现时，你会怎么处理它们？」
+        </div>
+      </div>
+
+      <div class="note">
+        记录要点：尽量捕捉参与者的原话、表情与情绪变化，
+        后续可将「时间点–任务–情绪–痛点」整理为任务地图（由你后续分析时完成）。
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 模块二 -->
+  <section id="module2">
+    <div class="section-title">
+      <span>04｜模块二：推荐页体验 & 认知密度</span>
+      <span class="section-tag">Module 2</span>
+    </div>
+    <p class="section-desc">
+      通过「界面对照 + 主观感受」的方式，讨论不同信息量、卡片种类、分区方式对用户感受的影响，
+      聚焦于认知负荷、阅读意愿和使用频率的主观判断。
+    </p>
+    <div class="card">
+      <span class="method-tag">形式：界面草图对照 + 焦点小组讨论 + 小型主观量表</span>
+      <div class="subheading">4.1 研究目标</div>
+      <ul>
+        <li>识别三类用户对不同信息密度与卡片混排的直观感受（轻松/焦虑/混乱/无聊）。</li>
+        <li>探索首页是否需要「分区/分栏」，以及用户对不同结构的偏好。</li>
+        <li>获取「一眼能接受的信息量上限」与「每日愿意看到的复杂度」相关描述。</li>
+      </ul>
+
+      <div class="subheading">4.2 主持人操作步骤</div>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text-sub);">
+        <li>准备 2–3 张简易推荐页草图（可以手绘或者低保真原型），在信息量与结构上有所差异。</li>
+        <li>按顺序展示每一张，让参与者先安静看 10–20 秒，再依次分享第一感受。</li>
+        <li>针对“复杂/舒服”的评价，追问原因，尤其是「看不下去」和「愿意经常打开」的条件。</li>
+        <li>可在白板上记录：每一方案对应的关键词与喜欢/不喜欢的理由。</li>
+      </ol>
+
+      <div class="subheading">4.3 典型提问 & 发散点</div>
+      <div class="qa-block">
+        <div class="qa-label">● 第一印象</div>
+        <div class="qa-text">
+          - 「第一眼看到这一屏，你会用哪几个词形容它？比如：有秩序、吵、很安全、压力、有点空…」<br/>
+          - 「如果这是你每天打开 app 看到的首页，你会：很愿意看 / 习惯就好 / 想尽快跳过？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 复杂感的来源</div>
+        <div class="qa-text">
+          - 「你觉得‘复杂’主要来自哪里？卡片数量多？卡片种类杂？视觉很花？还是不知道从哪看起？」<br/>
+          - 「你会不会希望系统帮你‘选出今天最重要的两三件’放在最明显的位置？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 分区 vs 混排</div>
+        <div class="qa-text">
+          - 「你更喜欢所有内容混合出现，像刷信息流，还是清楚分成区域：任务/学习/灵感…？」<br/>
+          - 「在什么情况下，「分区」会让你轻松？在什么情况下你反而觉得多此一举？」
+        </div>
+      </div>
+
+      <div class="subheading">4.4 小型量表（现场可选）</div>
+      <p style="font-size:12px;color:var(--text-sub);">
+        可为每一张草图，让参与者用 1–7 分打分：
+      </p>
+      <ul>
+        <li>「整体看起来有多舒服？」（1=非常舒服，7=非常不舒服）</li>
+        <li>「你有多大意愿每天看到这样的首页？」（1=非常愿意，7=完全不愿）</li>
+        <li>「信息量对你来说是：1=明显太少，4=刚好，7=明显太多。」</li>
+      </ul>
+      <div class="note">
+        后续分析时可按学者型/学习型/探索型分组比较分数和用词差异，
+        辅助判断是否需要「模式切换」或「信息密度可调」等设计方向。
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 模块三 -->
+  <section id="module3">
+    <div class="section-title">
+      <span>05｜模块三：微交互 & 轻量反馈发散</span>
+      <span class="section-tag">Module 3</span>
+    </div>
+    <p class="section-desc">
+      本模块不聚焦于某个具体控件，而是通过「空白卡片」+头脑风暴，
+      探索用户日常使用中「自然会做的小动作」，以启发后续高维数据采集设计点。
+    </p>
+    <div class="card">
+      <span class="method-tag">形式：共创小工作坊（Co-design）+ 小组发散讨论</span>
+      <div class="subheading">5.1 研究目标</div>
+      <ul>
+        <li>收集参与者对「如何表达喜欢、不太喜欢、稍后看、已经处理」等状态的自然想法。</li>
+        <li>了解不同用户对「需要显式反馈」和「尽量少操作」之间的平衡偏好。</li>
+        <li>为未来设计「轻度反馈机制」与「隐式建模入口」提供灵感。</li>
+      </ul>
+
+      <div class="subheading">5.2 主持人操作步骤</div>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text-sub);">
+        <li>准备一张或多张「仅包含内容示意的空白卡片」，只画出标题区/内容概览区/空白操作区，不预先放具体按钮。</li>
+        <li>请参与者想象：这是一个他们会经常看到的推荐卡片，先自由描述「平时会怎么处理它」。</li>
+        <li>引导讨论：如果想表达喜欢/不喜欢/以后再看/已经处理完等意图，会自然想到哪些动作。</li>
+        <li>将大家提到的动作写在卡片周围（例如：收藏、标记、轻滑、长按、折叠、折角记号等）。</li>
+      </ol>
+
+      <div class="subheading">5.3 典型提问 & 发散点</div>
+      <div class="qa-block">
+        <div class="qa-label">● 日常会做哪些动作？</div>
+        <div class="qa-text">
+          - 「如果你每天都会看到这种推荐卡片，你最常会怎么处理它？点进去？滑走？留着以后看？」<br/>
+          - 「你会不会希望有一种方式让你知道‘我已经看过/处理过了’？」<br/>
+          - 「对于‘以后再看’这种需求，你更习惯怎么做标记？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 如何表达喜欢 / 不太喜欢</div>
+        <div class="qa-text">
+          - 「当你觉得某类内容特别对味时，你会希望怎么表达‘多给我一点类似的’？」<br/>
+          - 「当你觉得某类内容有点多/不太想看时，你会希望怎么表达‘这类少一点’？」<br/>
+          - 「你是更希望系统自动猜，还是偶尔用一个小动作告诉它？」 
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 操作负担与频率</div>
+        <div class="qa-text">
+          - 「如果需要你经常点按钮或打标签，你会不会觉得很累？」<br/>
+          - 「在日常使用中，你觉得让你‘出手一下’的频率大概多高是可以接受的？」<br/>
+          - 「有没有你很喜欢的其他 App 小动作，可以分享给大家？（例如长按、划一划、轻点等）」 
+        </div>
+      </div>
+
+      <div class="note">
+        这一模块的重点是「记录参与者自发提到的动作与想法」，不急于确定哪一个是最终方案，
+        后续你可以把这些动作整理为「潜在微交互清单」，再进行二次筛选与设计。
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 模块四 -->
+  <section id="module4">
+    <div class="section-title">
+      <span>06｜模块四：「第二大脑」角色 & 合作方式</span>
+      <span class="section-tag">Module 4</span>
+    </div>
+    <p class="section-desc">
+      通过类比与想象，讨论用户如何理解「第二大脑」的角色、主动程度和边界，
+      为后续推荐风格、提示语气和使用节奏的设计提供方向。
+    </p>
+    <div class="card">
+      <span class="method-tag">形式：引导式小组讨论 + 角色类比</span>
+      <div class="subheading">6.1 研究目标</div>
+      <ul>
+        <li>探索用户心中理想的「第二大脑形象」（助理/同伴/老师/搭子等）。</li>
+        <li>了解不同用户对系统主动程度、干预范围的期待与边界。</li>
+        <li>收集关于推荐页整体氛围与相处方式的关键词。</li>
+      </ul>
+
+      <div class="subheading">6.2 典型提问 & 发散点</div>
+      <div class="qa-block">
+        <div class="qa-label">● 角色类比</div>
+        <div class="qa-text">
+          - 「如果把‘第二大脑’想象成一个人，你觉得它更像：贴身助理 / 温和的学长学姐 / 严格的导师 / 一起摸鱼的搭子 / 其他？」<br/>
+          - 「你希望它在你生活中的存在感是：一直在旁边盯着，还是有事再叫它？」
+        </div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-label">● 主动程度与边界</div>
+        <div class="qa-text">
+          - 「你喜欢它主动告诉你‘你今天应该做 A、B、C’，还是更喜欢你说需求，它帮你安排？」<br/>
+          - 「在什么情况下，它多说一点你会很感激？在什么情况下，你会觉得‘你先闭嘴’比较好？」<br/>
+          - 「如果它给出一些你觉得不对味的推荐，你会更希望静静地忽略，还是希望有渠道告诉它‘这个方向不行’？」
+        </div>
+      </div>
+
+      <div class="note">
+        这部分讨论可帮助你在后续分析中归纳出：不同用户对于「控制感、被理解感、被推动感」的偏好差异，
+        进而影响推荐页的语气、提示频率和默认策略设置。
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 模块五 -->
+  <section id="module5">
+    <div class="section-title">
+      <span>07｜模块五：收尾 · 需求优先级 & 关键词收集</span>
+      <span class="section-tag">Module 5</span>
+    </div>
+    <p class="section-desc">
+      在不预设具体功能的前提下，通过简单的排序与关键词收集，
+      让参与者自己对「第二大脑最想先帮什么忙」做软性优先级判断，并为后续设计语言提供参考。
+    </p>
+    <div class="card">
+      <span class="method-tag">形式：个人小卡片书写 + 集体简短分享</span>
+      <div class="subheading">8.1 操作方式</div>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text-sub);">
+        <li>给每位参与者一小张卡片，请他们独立作答简短问题，然后再自愿分享。</li>
+        <li>主持人将关键词汇总在白板上，按主题进行简单归类（如：不打扰、帮我省心、有秩序、轻松等）。</li>
+      </ol>
+
+      <div class="subheading">8.2 建议问题</div>
+      <ul>
+        <li>「如果第二大脑在未来 3 个月只能先帮你<strong>做好一类事情</strong>，你最希望是哪一类？（自由书写）」</li>
+        <li>「用一句话写下：你最害怕第二大脑变成什么样。」</li>
+        <li>「用 3 个词形容你理想中的推荐页 / 工具页整体感觉。」</li>
+      </ul>
+
+      <div class="note">
+        这些答案可以在后续分析中与用户分层结果交叉使用，
+        帮助你为不同用户类型制定不同的设计着重点与风格关键词。
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    第二大脑 · 推荐页焦点小组用研方案（仅为过程与方法，未预设功能答案）
+  </div>
+</div>
+</body>
+</html>
